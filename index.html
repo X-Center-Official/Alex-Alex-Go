@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlexAlexGo</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: #0e1120;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    color: #fff;
+    background:
+        radial-gradient(ellipse 80% 40% at 50% 0%, rgba(52, 70, 128, 0.55), transparent 70%),
+        linear-gradient(180deg, #232d52 0%, #181d3a 28%, #101428 60%, #0e1120 100%);
+    background-attachment: fixed;
+}
+
+header {
+    padding: 18px 16px 0;
+    text-align: center;
+}
+
+.logo {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.logo span {
+    color: #8b6df5;
+}
+
+main {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 16px 40px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin: 0 0 22px;
+}
+
+.subtitle {
+    color: #b9bddf;
+    font-size: 19px;
+    line-height: 1.5;
+    font-weight: 400;
+    margin: 0 auto 38px;
+    max-width: 300px;
+}
+
+.search-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #212639;
+    border: 1px solid #3a4262;
+    padding: 10px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 22px 14px 24px;
+    font-family: inherit;
+    font-size: 19px;
+    color: #e8eaf6;
+    text-align: left;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.search-box input::placeholder {
+    color: #6c7183;
+}
+
+.search-box input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 14px;
+    padding: 0 22px;
+    height: 40px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+}
+
+#searchButton {
+    width: 100%;
+    background: #8267ee;
+}
+
+#searchButton:active {
+    background: #7358de;
+}
+
+.modes {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    margin: 15px 0 0;
+}
+
+.mode {
+    color: #fff;
+    background: #2a3050;
+    padding: 0 30px;
+}
+
+.mode.active {
+    background: linear-gradient(135deg, #6f56d9, #7a5fe3);
+}
+
+#status {
+    color: #b9bddf;
+    margin: 20px 0 0;
+    text-align: left;
+}
+
+#status:empty {
+    display: none;
+}
+
+.quick-answer {
+    display: none;
+    text-align: left;
+    background: rgba(130, 103, 238, 0.14);
+    border: 1px solid #5b4aa6;
+    padding: 20px;
+    border-radius: 18px;
+    margin-top: 25px;
+}
+
+.quick-answer h2 {
+    margin-top: 0;
+    color: #c4aaff;
+    font-size: 19px;
+}
+
+.quick-answer p {
+    line-height: 1.6;
+    color: #eeeaf8;
+}
+
+#results {
+    text-align: left;
+    margin-top: 25px;
+}
+
+.result {
+    background: #212639;
+    border: 1px solid #3a4262;
+    padding: 17px;
+    border-radius: 18px;
+    margin-bottom: 13px;
+}
+
+.result a {
+    color: #bda5ff;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.result p {
+    color: #c9cce6;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 600px) {
+    .logo { font-size: 44px; }
+    h1 { font-size: 38px; }
+    .subtitle { max-width: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Alex<span>Alex</span>Go</div>
+</header>
+
+<main>
+
+    <h1>AlexAlexGo</h1>
+
+    <p class="subtitle">
+        Busca información en la web o descubre artículos de Wikipedia.
+    </p>
+
+    <form class="search-box" id="searchForm">
+        <input
+            id="query"
+            type="search"
+            placeholder="¿Qué quieres buscar?"
+            autocomplete="off"
+            required
+        >
+        <button id="searchButton" type="submit">
+            Buscar
+        </button>
+    </form>
+
+    <div class="modes">
+        <button class="mode active" id="webMode" type="button">
+            Web
+        </button>
+
+        <button class="mode" id="wikiMode" type="button">
+            Wikipedia
+        </button>
+    </div>
+
+    <p id="status"></p>
+
+    <section class="quick-answer" id="quickAnswer">
+        <h2>✦ Respuesta rápida · Alex AI</h2>
+        <p id="answer"></p>
+    </section>
+
+    <section id="results"></section>
+
+</main>
+
+<script src="IA.js"></script>
+<script src="alex-engine.js"></script>
+
+<script>
+const form = document.getElementById("searchForm");
+const queryInput = document.getElementById("query");
+const statusText = document.getElementById("status");
+const resultsContainer = document.getElementById("results");
+const quickAnswer = document.getElementById("quickAnswer");
+const answerText = document.getElementById("answer");
+
+const webMode = document.getElementById("webMode");
+const wikiMode = document.getElementById("wikiMode");
+
+let currentMode = "web";
+
+webMode.addEventListener("click", () => {
+    currentMode = "web";
+    webMode.classList.add("active");
+    wikiMode.classList.remove("active");
+});
+
+wikiMode.addEventListener("click", () => {
+    currentMode = "wiki";
+    wikiMode.classList.add("active");
+    webMode.classList.remove("active");
+});
+
+function normalizeResults(data) {
+    if (Array.isArray(data)) return data;
+    if (Array.isArray(data?.results)) return data.results;
+    if (Array.isArray(data?.items)) return data.items;
+    return [];
+}
+
+function showResults(items) {
+    resultsContainer.replaceChildren();
+
+    if (!items.length) {
+        resultsContainer.textContent = "No se encontraron resultados.";
+        return;
+    }
+
+    items.forEach(item => {
+        const article = document.createElement("article");
+        article.className = "result";
+
+        const link = document.createElement("a");
+        link.textContent = item.title || "Resultado";
+        link.href = item.url || item.link || "#";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        const description = document.createElement("p");
+        description.textContent =
+            item.snippet || item.content || item.description || "";
+
+        article.append(link, description);
+        resultsContainer.appendChild(article);
+    });
+}
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const query = queryInput.value.trim();
+    if (!query) return;
+
+    statusText.textContent = "Buscando información...";
+    resultsContainer.replaceChildren();
+    quickAnswer.style.display = "none";
+
+    try {
+        if (!window.AlexSearch ||
+            typeof window.AlexSearch.search !== "function") {
+            throw new Error("No se encontró alex-engine.js.");
+        }
+
+        const data = await window.AlexSearch.search(query, currentMode);
+        const items = normalizeResults(data);
+
+        showResults(items);
+
+        const answer = window.AlexAI.generate(
+            query,
+            items,
+            currentMode
+        );
+
+        answerText.textContent = answer;
+        quickAnswer.style.display = "block";
+
+        
+});
+</script>
+
+</body>
+</html>
